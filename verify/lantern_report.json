@@ -1,0 +1,86 @@
+{
+  "title": "灯笼摇曳预览 · 验算报告（lantern_check.mjs）",
+  "generatedAt": "2026-12-27T14:23:27.863Z",
+  "motion": {
+    "omega": 1.5,
+    "swayAmp": 0.045,
+    "tasselAmp": 0.11,
+    "tasselLag": 0.55,
+    "glowBase": 0.88,
+    "glowAmp": 0.12,
+    "bodyBase": 0.94,
+    "bodyAmp": 0.06
+  },
+  "metrics": {
+    "periodSec": 4.189,
+    "swayMaxDeg": 2.578,
+    "tasselMaxDeg": 6.303,
+    "tasselLagSec": 0.367,
+    "maxSwayVelDegPerSec": 3.867,
+    "maxTasselVelDegPerSec": 9.454,
+    "corrSwayPulse": 1,
+    "corrSwayBodyGlow": 1,
+    "blessingAllInAt": 7.6,
+    "sublineInAt": 8.2,
+    "fadeStart": 11.2,
+    "holdSeconds": 3.6,
+    "holdAfterSublineSeconds": 3,
+    "contrastMin": 10.28,
+    "contrastMax": 14.59,
+    "samples": 350
+  },
+  "passed": 10,
+  "total": 10,
+  "checks": [
+    {
+      "name": "1a 摆动与光晕同频同相（相关系数 r = 1，峰值对齐）",
+      "ok": true,
+      "detail": "r(sway,pulse)=1.000000，r(sway,bodyGlow)=1.000000，ω=1.5 rad/s（摆动/光晕共用），t=9.425s 摆角 +2.58° 时 pulse=1.00（= 基准 0.88 + 幅度 0.12）"
+    },
+    {
+      "name": "1b 光晕呼吸范围（不闪爆、不熄灭）",
+      "ok": true,
+      "detail": "外圈 0.76–1.00，灯身内暖光 0.88–1.00"
+    },
+    {
+      "name": "2a 主摆幅度/周期（自然、不晕）",
+      "ok": true,
+      "detail": "主摆 ±2.58°、周期 4.19s、最大角速度 3.87°/s"
+    },
+    {
+      "name": "2b 流苏二次跟随（同频滞后，不打架）",
+      "ok": true,
+      "detail": "流苏 ±6.30°、滞后 0.37s、最大角速度 9.45°/s"
+    },
+    {
+      "name": "2c 垂挂入位（5.0–5.6s）与入位前不可见",
+      "ok": true,
+      "detail": "drop(4.99)=0、drop(5.0)=0 → drop(5.6)=1.000；light(5.6)=0（6.2s 点满）"
+    },
+    {
+      "name": "2d 点亮（5.6–6.2s）后光晕随摆动呼吸",
+      "ok": true,
+      "detail": "light(5.6)=0 → light(6.2)=1.000；pulse(6.2)=0.895"
+    },
+    {
+      "name": "3a 祝福 6 字逐字上浮完毕时刻 = 7.6s（与分镜一致）",
+      "ok": true,
+      "detail": "「愿新岁胜旧年」6 字，start=6.0s + 5×0.22s + 0.50s = 7.60s"
+    },
+    {
+      "name": "3b 祝福字幕定格保持 ≥ 3.0s（7.6 → 11.2s 淡出前）",
+      "ok": true,
+      "detail": "全字到位→淡出起 3.6s（副标到位后 3.0s）；期间推镜缩放变化仅 +0.63%（不抖不跑位）"
+    },
+    {
+      "name": "3c 祝福字幕对比度 ≥ 7:1（WCAG AAA 级大字号）",
+      "ok": true,
+      "detail": "米白渐变最低档 #E2D2B4 vs 夜空 #1B2440 = 10.3:1（最亮档 #FFF9EE = 14.6:1），字号取自 tokens"
+    },
+    {
+      "name": "3d 祝福与后续落款/印章在时间上不抢戏",
+      "ok": true,
+      "detail": "落款起于 8.2s（祝福已定格 0.6s）；印章 9–9.35s"
+    }
+  ]
+}

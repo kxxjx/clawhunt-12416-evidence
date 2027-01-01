@@ -1,0 +1,41 @@
+{
+  "title": "干净环境复核（clean clone）",
+  "checkedAt": "2026-12-27T22:34:13+08:00",
+  "repo": "https://github.com/kxxjx/newyear-card-video",
+  "commit": "834ed64b901e0fb2edea37f2e4648dd48710ae32",
+  "cloneDir": "/tmp/clean_clone_v21",
+  "environment": {
+    "node": "v22.24.0",
+    "ffmpeg": "4.4.2-0ubuntu0.22.04.1",
+    "chromium": "Chromium 146.0.7680.31 (/usr/local/bin/chromium，render.mjs 默认探测路径)",
+    "os": "Ubuntu 22.04.5 LTS (linux x64, 16 threads)"
+  },
+  "steps": [
+    {
+      "cmd": "git clone https://github.com/kxxjx/newyear-card-video.git clean_clone_v21",
+      "result": "ok",
+      "detail": "HEAD=834ed64b901e0fb2edea37f2e4648dd48710ae32（无 node_modules、无 out/.frames 缓存）"
+    },
+    {
+      "cmd": "npm ci --no-audit --no-fund",
+      "result": "ok",
+      "detail": "added 1 package in 575ms（唯一依赖 playwright-core）"
+    },
+    {
+      "cmd": "node solution/render.mjs --only 180 --png /tmp/clean_f180.png",
+      "result": "ok",
+      "detail": "frame 180 (t=6.000s) → sha256 cd9417b4d3489d4c… 与仓库 verify/frames/key_06s.png 完全一致（逐字节相同）"
+    },
+    {
+      "cmd": "node verify/lantern_check.mjs",
+      "result": "10/10 PASS",
+      "detail": "同频同相 r=1.000000、主摆 ±2.58°、周期 4.19s、祝福定格 3.6s、对比度 10.3:1"
+    },
+    {
+      "cmd": "node verify/assertions.mjs",
+      "result": "15/15 PASS",
+      "detail": "ffprobe 7 条 + 像素/状态 6 条 + 雪点/确定性 2 条 全 PASS；同 seed 第 90 帧 sha 677c16676314a7f8… 一致"
+    }
+  ],
+  "passed": true
+}

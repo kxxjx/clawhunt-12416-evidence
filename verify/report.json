@@ -1,0 +1,83 @@
+{
+  "target": "out/greeting.mp4",
+  "checkedAt": "2026-12-27T14:29:36.111Z",
+  "passed": 15,
+  "total": 15,
+  "results": [
+    {
+      "name": "ffprobe: 宽 1080",
+      "ok": true,
+      "detail": "width=1080"
+    },
+    {
+      "name": "ffprobe: 高 1920",
+      "ok": true,
+      "detail": "height=1920"
+    },
+    {
+      "name": "ffprobe: 帧率 30/1",
+      "ok": true,
+      "detail": "avg=30/1 r=30/1"
+    },
+    {
+      "name": "ffprobe: 编码 h264",
+      "ok": true,
+      "detail": "codec=h264"
+    },
+    {
+      "name": "ffprobe: 像素格式 yuv420p",
+      "ok": true,
+      "detail": "pix_fmt=yuv420p"
+    },
+    {
+      "name": "ffprobe: 时长 12.0s ±0.1",
+      "ok": true,
+      "detail": "duration=12"
+    },
+    {
+      "name": "ffprobe: 实际解码帧数 = 360 (12s×30fps)",
+      "ok": true,
+      "detail": "nb_read_frames=360"
+    },
+    {
+      "name": "t=0 主色 #1B2440 占比 ≥ 55%",
+      "ok": true,
+      "detail": "ratio=71.6%"
+    },
+    {
+      "name": "t=3.0 标题区（x150–930,y250–640）金色像素 ≥ 8%",
+      "ok": true,
+      "detail": "ratio=19.9%"
+    },
+    {
+      "name": "t=3.0 getState().titleProgress ≥ 0.95",
+      "ok": true,
+      "detail": "titleProgress=1"
+    },
+    {
+      "name": "t=7.8 祝福语区（x180–900,y1180–1300）亮像素 ≥ 5%",
+      "ok": true,
+      "detail": "ratio=22.5%"
+    },
+    {
+      "name": "t=9.2 印章区（x620–760,y1380–1510）红色像素 ≥ 5%",
+      "ok": true,
+      "detail": "ratio=23.3%"
+    },
+    {
+      "name": "t=11.9 平均亮度 < 45（淡出完成）",
+      "ok": true,
+      "detail": "meanLuma=23.9"
+    },
+    {
+      "name": "雪点恒为 120 粒（SNOW_COUNT=120，任意 seed）",
+      "ok": true,
+      "detail": "2027→120, 7→120"
+    },
+    {
+      "name": "确定性：同 seed 两次渲染第 90 帧 SHA-256 相同",
+      "ok": true,
+      "detail": "sha256=677c16676314a7f8… 一致"
+    }
+  ]
+}

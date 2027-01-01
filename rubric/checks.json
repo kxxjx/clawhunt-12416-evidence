@@ -1,0 +1,202 @@
+{
+  "rubric": "雪窗剪纸 · 2027 元旦贺卡",
+  "slug": "snow-window-papercut-2027",
+  "scene": "节日贺卡",
+  "type": "Visual Coding 代码生成视频",
+  "difficulty": "中等",
+  "total": 30,
+  "categories": {
+    "visual": 10,
+    "functional": 10,
+    "quantitative": 10
+  },
+  "pass_rule": "30 条全部为「是」= 通过；任一条为「否」= 不通过。每条只答 是/否，不接受「部分」。",
+  "checks": [
+    {
+      "id": "V01",
+      "category": "visual",
+      "check": "t=0.0s 帧：画面为雪夜远景（主色 #1B2440 夜空 + 弯月 + 远山/雪村/雪松/雪坡剪影）+ 飘落的雪点，无窗格线、无文字、无窗花、星空未亮？",
+      "how": "打开 verify/frames/key_00s.png 目视"
+    },
+    {
+      "id": "V02",
+      "category": "visual",
+      "check": "t=1.6–2.0s 帧：花窗格线完整可辨（外框、内框、4×6 格线、四角回纹，另含四角冰花与窗台积雪），线色为暗金？",
+      "how": "看 verify/frames/key_02s.png"
+    },
+    {
+      "id": "V03",
+      "category": "visual",
+      "check": "t=3.0s 帧：两行金色标题「2027」「新年快乐」完整、水平居中、上亮下深金属渐变（带倒角描边与暖光）？",
+      "how": "看 verify/frames/key_03s.png"
+    },
+    {
+      "id": "V04",
+      "category": "visual",
+      "check": "t=2.0–2.95s 之间至少 3 个可辨的「书写中间态」（左侧已显、右侧未显），同一时刻只有 1 个笔尖光点且位于揭示边界？",
+      "how": "抽看 t=2.2/2.4/2.6/2.8s（render.mjs --only 66/72/78/84）"
+    },
+    {
+      "id": "V05",
+      "category": "visual",
+      "check": "t=2.0–4.2s：剪纸窗花由小到大旋转展开（带轻微回弹），成型为红色 8 瓣团花 + 镂空（月牙纹/泪滴/联珠纹/分隔环）+ 金色花心？",
+      "how": "看 t=2.4/2.7/3.0/4.0s 帧（--only 72/81/90/120）"
+    },
+    {
+      "id": "V06",
+      "category": "visual",
+      "check": "成片全程：窗花不遮挡标题两行文字（窗花顶缘位于分隔纹饰 y=652 以下）？",
+      "how": "看 key_03s.png / key_05s.png，并核对 scene.mjs 中 flower.cy − radius = 670 > 652"
+    },
+    {
+      "id": "V07",
+      "category": "visual",
+      "check": "t=5.6–6.2s 灯笼点亮：左右各一盏红灯笼（金「福」字 + 流苏）挂于窗格上沿两角、位置对称，灯身出现暖橙光晕，且光晕与灯身摆动同频同相呼吸（主摆 ±2.58°、周期 4.19s，r=1.000000）？",
+      "how": "对比 key_05s.png（未亮）与 key_06s.png（已亮）；node verify/lantern_check.mjs；preview/lantern_sway_sheet.png"
+    },
+    {
+      "id": "V08",
+      "category": "visual",
+      "check": "t=6.0–7.6s 祝福「愿新岁胜旧年」逐字上浮出现（非整体淡入），t=7.8s 六字完整可读？",
+      "how": "看 t=6.4/7.0/7.8s 帧（--only 192/210/234）"
+    },
+    {
+      "id": "V09",
+      "category": "visual",
+      "check": "t=8.2–10.0s 落款「小豆敬贺」、红底白字方印「敬贺」（带印泥磨损）、日期「2027.01.01」依次出现且互不重叠？",
+      "how": "看 key_09s.png / key_10s.png"
+    },
+    {
+      "id": "V10",
+      "category": "visual",
+      "check": "t=10.0–12.0s：t=11.0s 可见中心暖光扩散与旋转光芒，t=11.9s 画面基本淡出（仅余暗底与残影）？",
+      "how": "看 key_11s.png 与 --only 357 帧"
+    },
+    {
+      "id": "F01",
+      "category": "functional",
+      "check": "干净环境 npm install && node solution/render.mjs 退出码 0，并生成 out/greeting.mp4？",
+      "how": "按 solution/README.md 复跑"
+    },
+    {
+      "id": "F02",
+      "category": "functional",
+      "check": "node solution/render.mjs --keys 生成 12 张关键帧 verify/frames/key_00s.png … key_11s.png？",
+      "how": "ls verify/frames/key_*.png | wc -l 应为 12"
+    },
+    {
+      "id": "F03",
+      "category": "functional",
+      "check": "--seed 生效：seed=7 与 seed=2027 的 t=5s 帧哈希不同；同 seed 重复渲染哈希相同？",
+      "how": "--seed 7 --only 150 --png a.png；默认 --only 150 --png b.png；sha256sum 对比"
+    },
+    {
+      "id": "F04",
+      "category": "functional",
+      "check": "--name 张三 生效：t=9.2s 落款像素与默认渲染不同（署名被替换）？",
+      "how": "--name 张三 --only 276 --png n.png 与默认 --only 276 对比 sha256"
+    },
+    {
+      "id": "F05",
+      "category": "functional",
+      "check": "--duration 6 生效：输出时长 6.0s ±0.1、帧数 180？",
+      "how": "node solution/render.mjs --duration 6 --out out/card6s.mp4 && ffprobe 检查"
+    },
+    {
+      "id": "F06",
+      "category": "functional",
+      "check": "http 打开 solution/preview.html 后拖动时间轴，画面随 t 实时重绘？",
+      "how": "python3 -m http.server 8000 → 浏览器访问并拖动 slider"
+    },
+    {
+      "id": "F07",
+      "category": "functional",
+      "check": "preview.html 点「▶ 播放」能连续播放并在 12s 处循环？",
+      "how": "浏览器点播放观察 readout 走动与循环"
+    },
+    {
+      "id": "F08",
+      "category": "functional",
+      "check": "problem/README.md 含 3 轮演进需求；inputs/ 四件素材齐全（storyboard.png / style-tokens.json / script.md / spec.md）？",
+      "how": "目视 + ls inputs inputs/design"
+    },
+    {
+      "id": "F09",
+      "category": "functional",
+      "check": "rubric/checks.json 可 JSON.parse：共 30 条、id 唯一、视觉/功能/定量各 10 条？",
+      "how": "node -e 读取并统计"
+    },
+    {
+      "id": "F10",
+      "category": "functional",
+      "check": "node verify/assertions.mjs 独立可跑、15/15 PASS 且退出码 0，写出 verify/report.json？",
+      "how": "复跑并看输出"
+    },
+    {
+      "id": "Q01",
+      "category": "quantitative",
+      "check": "ffprobe：宽 = 1080？",
+      "how": "assertions.mjs #1"
+    },
+    {
+      "id": "Q02",
+      "category": "quantitative",
+      "check": "ffprobe：高 = 1920？",
+      "how": "assertions.mjs #2"
+    },
+    {
+      "id": "Q03",
+      "category": "quantitative",
+      "check": "ffprobe：avg_frame_rate = 30/1？",
+      "how": "assertions.mjs #3"
+    },
+    {
+      "id": "Q04",
+      "category": "quantitative",
+      "check": "ffprobe：codec_name = h264 且 pix_fmt = yuv420p？",
+      "how": "assertions.mjs #4–#5"
+    },
+    {
+      "id": "Q05",
+      "category": "quantitative",
+      "check": "ffprobe：duration = 12.0 s ±0.1？",
+      "how": "assertions.mjs #6"
+    },
+    {
+      "id": "Q06",
+      "category": "quantitative",
+      "check": "ffprobe -count_frames：nb_read_frames = 360？",
+      "how": "assertions.mjs #7"
+    },
+    {
+      "id": "Q07",
+      "category": "quantitative",
+      "check": "t=0 帧：#1B2440（±12/通道）像素占比 ≥ 55%？",
+      "how": "assertions.mjs #8（实测 71.6%）"
+    },
+    {
+      "id": "Q08",
+      "category": "quantitative",
+      "check": "t=3.0 帧：标题区（x150–930, y250–640）金色像素占比 ≥ 8%，且 getState(3.0).titleProgress ≥ 0.95？",
+      "how": "assertions.mjs #9–#10（实测 19.9%，1.0）"
+    },
+    {
+      "id": "Q09",
+      "category": "quantitative",
+      "check": "t=7.8 帧：祝福语区（x180–900, y1180–1300）亮像素占比 ≥ 5%；t=9.2 帧：印章区（x620–760, y1380–1510）红色像素 ≥ 5%？",
+      "how": "assertions.mjs #11–#12（实测 22.5%，23.3%）"
+    },
+    {
+      "id": "Q10",
+      "category": "quantitative",
+      "check": "t=11.9 帧平均亮度 < 45；雪点数恒为 120（任意 seed）；同 seed 两次渲染第 90 帧 SHA-256 相同？",
+      "how": "assertions.mjs #13–#15（实测 23.9，120，一致）"
+    }
+  ],
+  "reviewers": {
+    "visual": "动效 / 视觉设计师（构图、层次、动效节奏、可读性）",
+    "functional": "前端工程师（可运行、可交互、参数化、可复现、自检）",
+    "quantitative": "QA / 测试（ffprobe 字段、像素占比、阈值）",
+    "note": "由相关专业从业者按真实项目审片/交付/测试口径设计，可直接审阅复评或改写"
+  }
+}
